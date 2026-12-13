@@ -9,15 +9,16 @@
 # matches it, so a bump here without a bump there fails `just check`.
 
 # Talos release. Sets the imager tag and the installer base.
-talos: v1.14.0
+talos: v1.14.8
 
 # Raspberry Pi overlay. Supplies the rpi_5 board artifacts -- including a
 # u-boot binary we then replace, see below.
-overlay: ghcr.io/siderolabs/sbc-raspberrypi:v0.2.1
+overlay: ghcr.io/siderolabs/sbc-raspberrypi:v0.2.2
 
-# Tailscale system extension. Pinned to what the RK1s already run, read off
-# hive-1 rather than taken from a tag list, so the estate is on one version.
-tailscale: ghcr.io/siderolabs/tailscale:1.102.2
+# Tailscale system extension. The Image Factory's pairing for this Talos
+# release, which is what the factory-built images of the other boards carry,
+# so the estate stays on one version.
+tailscale: ghcr.io/siderolabs/tailscale:1.106.3
 
 # Our u-boot, from excavador/u-boot-rpi5. This is the whole reason the
 # image exists: the stock rpi_5 overlay ships rpi_generic's u-boot binary
