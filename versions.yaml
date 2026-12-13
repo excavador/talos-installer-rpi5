@@ -15,10 +15,11 @@ talos: v1.14.8
 # u-boot binary we then replace, see below.
 overlay: ghcr.io/siderolabs/sbc-raspberrypi:v0.2.2
 
-# Tailscale system extension. The Image Factory's pairing for this Talos
-# release, which is what the factory-built images of the other boards carry,
-# so the estate stays on one version.
-tailscale: ghcr.io/siderolabs/tailscale:1.106.3
+# System extensions, the Image Factory's refs for this Talos release. They
+# match what the other build node carries. No tailscale: nodes no longer join
+# the tailnet themselves.
+nvme_cli: ghcr.io/siderolabs/nvme-cli:v2.14
+util_linux_tools: ghcr.io/siderolabs/util-linux-tools:2.42.2
 
 # Our u-boot, from excavador/u-boot-rpi5. This is the whole reason the
 # image exists: the stock rpi_5 overlay ships rpi_generic's u-boot binary

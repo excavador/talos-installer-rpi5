@@ -24,7 +24,7 @@ jobs:
         id: v
         run: |
           # yq ships on GitHub runners.
-          for k in talos overlay tailscale uboot_repo uboot_tag uboot_path; do
+          for k in talos overlay nvme_cli util_linux_tools uboot_repo uboot_tag uboot_path; do
             v="$(yq -r ".${k}" versions.yaml)"
             [ -n "$v" ] && [ "$v" != "null" ] || { echo "versions.yaml: ${k} is empty" >&2; exit 1; }
             echo "${k}=${v}" >> "$GITHUB_OUTPUT"
@@ -69,7 +69,8 @@ jobs:
         env:
           TALOS: ${{ steps.v.outputs.talos }}
           OVERLAY: ${{ steps.v.outputs.overlay }}
-          TAILSCALE: ${{ steps.v.outputs.tailscale }}
+          NVME_CLI: ${{ steps.v.outputs.nvme_cli }}
+          UTIL_LINUX_TOOLS: ${{ steps.v.outputs.util_linux_tools }}
         run: |
           mkdir -p out
           docker run --rm -t \
@@ -80,7 +81,8 @@ jobs:
               --arch arm64 \
               --overlay-name rpi_5 \
               --overlay-image "${OVERLAY}" \
-              --system-extension-image "${TAILSCALE}"
+              --system-extension-image "${NVME_CLI}" \
+              --system-extension-image "${UTIL_LINUX_TOOLS}"
           ls -la out/
 
       - name: log in to GHCR

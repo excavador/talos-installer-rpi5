@@ -28,10 +28,9 @@ fork both retire.
 ## Why it is public
 
 Nothing in the image is private. It is the public Talos installer, the
-public `sbc-raspberrypi` overlay, the public `siderolabs/tailscale`
-extension binary, and a GPL u-boot we already publish. The tailscale
-**auth key is not in the image** — it arrives at runtime through
-`ExtensionServiceConfig` in machine config.
+public `sbc-raspberrypi` overlay, the public `siderolabs/nvme-cli` and
+`siderolabs/util-linux-tools` extensions, and a GPL u-boot we already
+publish.
 
 Public also removes a dependency loop. A private registry would be reached
 through an in-cluster pull-through cache authenticating with in-cluster
